@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RM Meetings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root[data-theme=dark]{--bg:#0b1a2c;--card:#102a46;--card2:#143556;--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.07);--ink:#e6eef8;--muted:#8aa4c2;--accent:#3b8bff;--accentbg:rgba(59,139,255,.16);--blue:#60a5fa;--bluebg:rgba(96,165,250,.14);--red:#ff7b7b;--redbg:rgba(255,107,107,.14);--amber:#f5a623;--amberbg:rgba(245,166,35,.14);--green:#34d399;--greenbg:rgba(52,211,153,.14);--lowbg:rgba(255,255,255,.07);--lowfg:#9db3cb;--overlay:rgba(2,6,14,.72);--btnfg:#fff}
+:root[data-theme=light]{--bg:#f5f9ff;--card:#fff;--card2:#f8fbff;--line:#dce7fa;--line2:#edf2f8;--ink:#101d43;--muted:#53698f;--accent:#0868ed;--accentbg:#edf5ff;--blue:#0868ed;--bluebg:#edf5ff;--red:#e52d39;--redbg:#fff0f1;--amber:#c56b00;--amberbg:#fff1dc;--green:#16a77b;--greenbg:#e8fbf4;--lowbg:#eaf1fb;--lowfg:#5b6e82;--overlay:rgba(14,33,59,.35);--btnfg:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.app{max-width:1320px;margin:auto;padding:20px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.brand{display:flex;gap:11px;align-items:center}.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#155795,#0868ed);color:#fff;display:grid;place-items:center;font-weight:800}
+.brand h1{font-size:17px;margin:0}.brand p{font-size:11px;color:var(--muted);margin:2px 0 0}
+.controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-left:auto}
+.chip{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px 6px 6px;font-weight:600;font-size:12px}
+.avatar{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#155795,#0868ed);color:#fff;display:grid;place-items:center;font-size:10px;font-weight:800}
+.controls select{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 10px;max-width:220px}
+.sync{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px}.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}.dot.live{background:var(--green)}.dot.ro{background:var(--amber)}.dot.err{background:var(--red)}
+.banner{display:none;margin-bottom:14px;padding:11px 14px;border-radius:11px;font-size:12px;border:1px solid var(--line)}
+.banner.show{display:block}.banner.warn{background:var(--amberbg);color:var(--amber)}.banner.bad{background:var(--redbg);color:var(--red)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:20px}
+.tab{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;text-align:left;color:var(--muted);font-weight:700}
+.tab span{display:block;font-size:18px;margin-bottom:6px}.tab.active{border-color:var(--accent);color:var(--accent);background:var(--accentbg)}
+.page{display:none}.page.active{display:block}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:16px}
+.head h2{font-size:22px;letter-spacing:-.5px;margin:0 0 5px}.head p{margin:0;color:var(--muted);max-width:720px;font-size:13px}
+.btn{border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);padding:9px 13px;font-weight:700;font-size:12px}
+.btn:hover{border-color:var(--accent)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--btnfg)}
+.btn.soft{background:var(--accentbg);border-color:transparent;color:var(--accent)}
+.btn.danger{background:var(--redbg);border-color:transparent;color:var(--red)}
+.btn.small{padding:6px 9px;font-size:11px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 10px rgba(32,75,130,.05)}
+.stat{padding:15px}.stat label{font-size:11px;color:var(--muted);font-weight:600}.stat strong{display:block;font-size:27px;letter-spacing:-.7px;margin:6px 0 2px}.stat small{color:var(--muted);font-size:11px}
+.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+.card h3{font-size:14px;margin:0}.cardhead{padding:15px 17px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cardbody{padding:8px 17px 14px}.hint{font-size:11px;color:var(--muted);margin:4px 0 0}
+.row{padding:12px 0;border-bottom:1px solid var(--line2);display:flex;gap:10px;align-items:flex-start}.row:last-child{border-bottom:0}
+.grow{flex:1;min-width:0}.row strong{font-size:12px;display:block}.row small{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.pill{display:inline-block;border-radius:99px;padding:3px 8px;font-size:10px;font-weight:800;white-space:nowrap}
+.high{background:var(--redbg);color:var(--red)}.mid{background:var(--amberbg);color:var(--amber)}.low{background:var(--lowbg);color:var(--lowfg)}
+.planned{background:var(--bluebg);color:var(--blue)}.done{background:var(--greenbg);color:var(--green)}.missed{background:var(--redbg);color:var(--red)}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+.field{display:grid;gap:5px;min-width:150px;flex:1}.field.full{grid-column:1/-1}
+.field label{font-size:11px;font-weight:700;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:var(--card2);outline:none}
+.field textarea{min-height:70px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
+.tablewrap{overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);background:var(--card2);text-align:left;padding:11px 12px;border-bottom:1px solid var(--line)}
+td{font-size:12px;padding:11px 12px;border-bottom:1px solid var(--line2);vertical-align:middle}tr:last-child td{border-bottom:0}
+.sub{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.locationgroup{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+.locationgroup h4{margin:0 0 5px;font-size:13px}.locationgroup p{margin:0 0 10px;font-size:11px;color:var(--muted)}
+.modalbg{position:fixed;inset:0;background:var(--overlay);display:none;align-items:center;justify-content:center;padding:14px;z-index:50}.modalbg.open{display:flex}
+.modal{width:min(620px,100%);max-height:94vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 70px rgba(0,0,0,.4)}
+.modalhead,.modalfoot{padding:15px 19px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.modalfoot{border-top:1px solid var(--line);border-bottom:0;justify-content:flex-end;gap:9px}.modalhead h3{margin:0;font-size:16px}
+.x{border:0;background:var(--lowbg);border-radius:8px;width:30px;height:30px;font-size:18px}
+.modalbody{padding:17px 19px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.note{padding:12px;border-radius:10px;background:var(--card);color:var(--muted);font-size:12px;border:1px solid var(--line);margin-bottom:14px}
+.empty{text-align:center;color:var(--muted);padding:26px 12px;font-size:12px}.empty strong{display:block;color:var(--ink);margin-bottom:5px}
+.toast{position:fixed;bottom:18px;right:18px;background:#17212f;color:#fff;padding:12px 16px;border-radius:10px;display:none;z-index:99;font-size:12px;max-width:80vw}.toast.show{display:block}.toast.bad{background:#a32d2d}
+.loading{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:80;font-weight:700;color:var(--accent)}
+.busy{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--accent),transparent);background-size:50% 100%;animation:slide 1s linear infinite;display:none;z-index:90}.busy.on{display:block}
+@keyframes slide{from{background-position:-50% 0}to{background-position:150% 0}}
+body.embed .brand{display:none}
+.modal{display:flex;flex-direction:column;overflow:hidden}.modal form{display:flex;flex-direction:column;min-height:0;flex:1}.modalbody{overflow:auto}.modalhead{flex-shrink:0}.modalfoot{flex-shrink:0}
+.seg{display:inline-flex;gap:4px;background:var(--lowbg);padding:4px;border-radius:12px;margin-bottom:14px}.segbtn{border:0;background:transparent;padding:8px 14px;border-radius:9px;font-weight:700;font-size:12px;color:var(--muted)}.segbtn.active{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.nav{display:flex;align-items:center;background:var(--lowbg);border-radius:10px}.nav button{border:0;background:transparent;padding:9px 13px;font-size:16px;color:var(--muted)}.nav span{min-width:104px;text-align:center;font-weight:700;font-size:12px}
+.weekgrid{display:grid;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));gap:10px;padding:10px 0 4px}.daycol{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card2);min-height:150px}.daycol.today{border-color:var(--accent)}
+.dayhead{text-align:center;padding:10px;border-bottom:1px solid var(--line);background:var(--card)}.dayhead b{display:block;font-size:12px}.dayhead small{font-size:11px;color:var(--muted)}
+.daybody{padding:9px;display:grid;gap:8px}.mcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px}.mcard strong{display:block;font-size:12px;margin:7px 0 3px}.mcard small{display:block;font-size:11px;color:var(--muted)}
+.mact{display:flex;gap:10px;flex-wrap:wrap;margin-top:5px}.link{border:0;background:none;color:var(--blue);font-weight:700;font-size:11px;padding:2px 0}.addbtn{width:100%;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:8px;font-weight:700;font-size:12px}.addbtn:hover{border-color:var(--accent)}.nomeet{text-align:center;color:var(--muted);font-size:11px;padding:12px 0}
+.mtop{display:flex;justify-content:flex-end;padding:10px 0}.mrow{display:flex;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line2)}.mrow:last-child{border-bottom:0}
+.datetile{width:44px;text-align:center;background:var(--lowbg);border-radius:10px;padding:6px 0;flex-shrink:0}.datetile b{display:block;font-size:16px;line-height:1.2}.datetile small{font-size:9px;color:var(--muted);font-weight:800}
+.field .check{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--ink);cursor:pointer}.field .check input,.field .opt input{width:auto;padding:0}
+.minopts{display:none;gap:10px;margin-top:8px}.minopts.show{display:flex}.opt{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:12px;font-weight:700;color:var(--ink);cursor:pointer;background:var(--card2)}.opt.dis{opacity:.5;cursor:not-allowed}
+@media(max-width:900px){.weekgrid{grid-template-columns:1fr}}
+@media(max-width:760px){.app{padding:12px}.tabs{grid-template-columns:repeat(2,1fr);gap:7px}.tab{padding:10px}.tab span{display:inline;margin-right:7px}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.stat strong{font-size:23px}.grid2{grid-template-columns:1fr}.head{display:block}.head .btn{margin-top:12px}.formgrid{grid-template-columns:1fr}.field{min-width:0}.controls{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="busy" id="busy"></div>
+<div class="loading" id="loading">Loading meetings from Google Sheet…</div>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><div class="logo">RM</div><div><h1>Meetings &amp; Coverage</h1><p>Priority Meeting sheet · live</p></div></div>
+    <div class="controls">
+      <div class="chip" id="rmChip"><div class="avatar" id="rmAvatar">RM</div><span id="rmName">—</span></div>
+      <select id="rmSelect" style="display:none" title="Relationship manager"></select>
+      <select id="quarterSelect" title="Quarter"></select>
+      <button class="btn small" id="refreshBtn" title="Reload from sheet">↻ Refresh</button>
+      <div class="sync"><span class="dot" id="syncDot"></span><span id="syncText">…</span></div>
+    </div>
+  </header>
+  <div class="banner" id="banner"></div>
+
+  <nav class="tabs">
+    <button class="tab active" data-page="suggestions"><span>◎</span>Suggested Meetings</button>
+    <button class="tab" data-page="planning"><span>▦</span>Plan Week / Month</button>
+    <button class="tab" data-page="capture"><span>✓</span>Capture Meeting</button>
+    <button class="tab" data-page="expenses"><span>₹</span>My Expenses</button>
+  </nav>
+
+  <section class="page active" id="page-suggestions">
+    <div class="head"><div><h2>Suggested meetings</h2><p>Partners assigned to you for the selected quarter. Start with High priority, then Mid and Low. Suggestions reflect coverage gaps, missed plans and follow-ups.</p></div><button class="btn" data-act="gotoPlan">Plan selected meetings →</button></div>
+    <div class="stats">
+      <div class="stat"><label>High priority uncovered</label><strong id="sHigh">0</strong><small>Completed meeting needed this quarter</small></div>
+      <div class="stat"><label>Mid priority uncovered</label><strong id="sMid">0</strong><small>Completed meeting needed this quarter</small></div>
+      <div class="stat"><label>Missed planned meetings</label><strong id="sMissed">0</strong><small>Reschedule or resolve</small></div>
+      <div class="stat"><label>Follow-ups due</label><strong id="sFollow">0</strong><small>Open commitments</small></div>
+    </div>
+    <div class="filters">
+      <div class="field"><label>Priority</label><select id="suggestPriority"><option value="All">All priorities</option><option>High Priority</option><option>Mid Priority</option><option>Low Priority</option></select></div>
+      <div class="field"><label>Location</label><select id="suggestLocation"><option value="All">All locations</option></select></div>
+      <div class="field"><label>Search</label><input id="suggestSearch" placeholder="Partner name or SFC code"></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><div class="cardhead"><div><h3>Partners to cover</h3><p class="hint" id="coverHint">Suggested by priority and coverage</p></div></div><div class="cardbody" id="suggestedList"></div></div>
+      <div class="card"><div class="cardhead"><div><h3>Location clusters</h3><p class="hint">Meet nearby partners on the same visit</p></div></div><div class="cardbody" id="clusters"></div></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-planning">
+    <div class="seg"><button class="segbtn active" data-plan-mode="week">Weekly plan</button><button class="segbtn" data-plan-mode="month">Monthly plan</button></div>
+    <div class="card"><div class="cardhead"><div><h3 id="planHeading">Your weekly plan</h3><p class="hint" id="planSub">Current work week</p></div>
+      <div class="nav"><button data-plan-nav="-1" title="Previous">‹</button><span id="planNavLabel">This week</span><button data-plan-nav="1" title="Next">›</button></div></div>
+      <div class="cardbody" id="planBody"></div></div>
+  </section>
+
+  <section class="page" id="page-capture">
+    <div class="head"><div><h2>Capture meeting</h2><p>Record a completed meeting. It is written straight into the Priority Meeting sheet against that partner and quarter.</p></div><button class="btn primary" data-act="openCapture">＋ Capture meeting</button></div>
+    <div class="note">Select the partner, choose the meeting purpose and outcome, then add notes or a follow-up only if needed. Everything you submit appears in the Google Sheet under your name.</div>
+    <div class="filters">
+      <div class="field"><label>Search meeting history</label><input id="meetingSearch" placeholder="Partner or purpose"></div>
+      <div class="field"><label>Status</label><select id="meetingFilter"><option value="All">All records</option><option>Completed</option><option>Planned</option><option>Missed</option><option>Cancelled</option></select></div>
+    </div>
+    <div class="tablewrap"><table><thead><tr><th>Date</th><th>Partner</th><th>Meeting For</th><th>Outcome</th><th>Follow-up</th><th>Status</th><th></th></tr></thead><tbody id="meetingTable"></tbody></table></div>
+  </section>
+
+  <section class="page" id="page-expenses">
+    <div class="head"><div><h2>My expenses</h2><p>Expenses are saved in the Reimbursement column against the meeting. Download a month-end statement for reimbursement.</p></div><button class="btn primary" data-act="openExpense">＋ Add expense</button></div>
+    <div class="filters">
+      <div class="field"><label>Expense month</label><input id="expenseMonth" type="month"></div>
+      <div class="field"><label>Status</label><select id="expenseFilter"><option value="All">All statuses</option><option>Submitted</option><option>Approved</option><option>Rejected</option></select></div>
+      <div class="field" style="justify-content:end"><label>&nbsp;</label><button class="btn" data-act="downloadExpenses">↓ Download monthly statement</button></div>
+    </div>
+    <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+      <div class="stat"><label>Expenses this month</label><strong id="expenseTotal">₹0</strong><small>All expense entries</small></div>
+      <div class="stat"><label>Pending / submitted</label><strong id="expensePending">₹0</strong><small>Awaiting approval</small></div>
+      <div class="stat"><label>Approved</label><strong id="expenseApproved">₹0</strong><small>Approved amount</small></div>
+    </div>
+    <div class="tablewrap"><table><thead><tr><th>Meeting date</th><th>Partner</th><th>Expense type</th><th>Amount</th><th>Receipt / notes</th><th>Status</th><th></th></tr></thead><tbody id="expenseTable"></tbody></table></div>
+  </section>
+</div>
+
+<!-- Plan -->
+<div class="modalbg" id="planModal"><div class="modal"><div class="modalhead"><h3>Plan a meeting</h3><button class="x" data-close="planModal">×</button></div>
+<form id="planForm"><div class="modalbody"><div class="formgrid">
+<div class="field full"><label>Partner *</label><select id="pPartner" required></select></div>
+<div class="field"><label>Meeting date *</label><input id="pDate" type="date" required></div>
+<div class="field"><label>Meeting For</label><select id="pPurpose"></select></div>
+<div class="field"><label>Meeting type *</label><select id="pType" required></select></div>
+<div class="field full"><label>Planning note</label><textarea id="pNote" placeholder="What should be achieved? (optional)"></textarea></div>
+</div></div><div class="modalfoot"><button type="button" class="btn" data-close="planModal">Cancel</button><button class="btn primary" id="planSubmit">Add to plan</button></div></form></div></div>
+
+<!-- Capture -->
+<div class="modalbg" id="captureModal"><div class="modal"><div class="modalhead"><h3>Capture completed meeting</h3><button class="x" data-close="captureModal">×</button></div>
+<form id="captureForm"><div class="modalbody"><div class="formgrid">
+<div class="field full"><label>Partner *</label><select id="cPartner" required></select></div>
+<div class="field"><label>Meeting date *</label><input id="cDate" type="date" required></div>
+<div class="field"><label>Meeting For *</label><select id="cPurpose"></select></div>
+<div class="field"><label>Meeting type *</label><select id="cType" required></select></div>
+<div class="field full"><label>Outcome *</label><select id="cOutcome" required></select></div>
+<div class="field full"><label>Discussion notes (optional)</label><textarea id="cNotes" placeholder="Key points, opportunities, blockers…"></textarea></div>
+<div class="field full"><label>Follow-up action (optional)</label><textarea id="cFollow" placeholder="What needs to happen next?"></textarea></div>
+<div class="field"><label>Follow-up date</label><input id="cFollowDate" type="date"></div>
+<div class="field"><label>Meeting expense (₹, optional)</label><input id="cExpense" type="number" min="0" step="1" placeholder="0"></div>
+<div class="field"><label>Expense type</label><select id="cExpType"></select></div>
+<div class="field full"><label class="check"><input type="checkbox" id="cSendMin"> Send minutes of this meeting</label>
+<div class="minopts" id="minOpts"><label class="opt"><input type="radio" name="minVia" value="whatsapp" checked> WhatsApp</label><label class="opt dis" title="Coming soon"><input type="radio" name="minVia" value="email" disabled> Email <span class="sub" style="display:inline;margin:0">(coming soon)</span></label></div></div>
+</div></div><div class="modalfoot"><button type="button" class="btn" data-close="captureModal">Cancel</button><button class="btn primary" id="captureSubmit">Save completed meeting</button></div></form></div></div>
+
+<!-- Expense -->
+<div class="modalbg" id="expenseModal"><div class="modal"><div class="modalhead"><h3>Add / edit expense</h3><button class="x" data-close="expenseModal">×</button></div>
+<form id="expenseForm"><div class="modalbody"><div class="formgrid">
+<div class="field full"><label>Meeting *</label><select id="eMeeting" required></select></div>
+<div class="field"><label>Expense type *</label><select id="eType"></select></div>
+<div class="field"><label>Amount (₹) *</label><input id="eAmount" type="number" min="1" required></div>
+<div class="field full"><label>Receipt / reference / remarks</label><input id="eReceipt" placeholder="Receipt number, filename or short purpose"></div>
+</div></div><div class="modalfoot"><button type="button" class="btn" data-close="expenseModal">Cancel</button><button class="btn primary" id="expenseSubmit">Save expense</button></div></form></div></div>
+
+<!-- Move -->
+<div class="modalbg" id="moveModal"><div class="modal" style="width:min(420px,100%)"><div class="modalhead"><h3>Move meeting</h3><button class="x" data-close="moveModal">×</button></div>
+<form id="moveForm"><div class="modalbody"><div class="field"><label>New meeting date *</label><input id="mDate" type="date" required></div></div>
+<div class="modalfoot"><button type="button" class="btn" data-close="moveModal">Cancel</button><button class="btn primary" id="moveSubmit">Reschedule</button></div></form></div></div>
+
+<div class="modalbg" id="waModal"><div class="modal" style="width:min(420px,100%)"><div class="modalhead"><h3>Send minutes</h3><button class="x" data-close="waModal">×</button></div><div class="modalbody"><p style="margin:0 0 14px;color:var(--muted);font-size:13px">Meeting saved. Tap below to open WhatsApp with the minutes ready to send.</p><a class="btn primary" id="waLink" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Open WhatsApp</a></div></div></div>
+
+<div class="toast" id="toast"></div>
+
+<script src="meetings-config.js"></script>
+<script>
+(function(){
+'use strict';
+const C = window.MEETINGS_CONFIG || {};
+const qs = new URLSearchParams(location.search);
+const EMBED = qs.get('embed') === '1';
+const IS_ADMIN = qs.get('admin') === '1';
+const RM_PARAM = (qs.get('rm') || '').trim();
+const RM_KEY = (qs.get('key') || '').trim().toLowerCase();
+const PICKER = IS_ADMIN || !RM_PARAM;           // show an RM dropdown (admin / standalone testing)
+const $ = id => document.getElementById(id);
+
+if (EMBED) document.body.classList.add('embed');
+document.documentElement.setAttribute('data-theme', qs.get('theme') === 'light' ? 'light' : 'dark');
+window.addEventListener('message', e => { if (e.data && e.data.type === 'theme') document.documentElement.setAttribute('data-theme', e.data.theme === 'light' ? 'light' : 'dark'); });
+
+const PURPOSES = ['Business review','Product discussion','Portfolio review','Training / knowledge sharing','Relationship visit','Follow-up','Other'];
+const MEETING_TYPES = ['Physical','Digital'];
+const EXP_TYPES = ['Local Travel','Food','Local Travel + Food'];
+const OUTCOMES = {
+  'Business review':['Business growth plan agreed','Business opportunity identified','Partner needs support','Targets reviewed','Follow-up required','No immediate action'],
+  'Product discussion':['Interested — follow-up required','Product information shared','Product opportunity identified','Not interested at present','Next steps agreed'],
+  'Portfolio review':['Review completed','Portfolio gap identified','Client follow-up required','Further analysis required','No immediate action'],
+  'Training / knowledge sharing':['Training completed','Further training required','Materials to be shared','Follow-up session agreed'],
+  'Relationship visit':['Relationship strengthened','Business opportunity identified','Concern or issue raised','Follow-up required','No immediate action'],
+  'Follow-up':['Action completed','Further action needed','Pending partner response','Escalated for support','Closed — no further action'],
+  'Other':['Action agreed','Follow-up required','Information shared','No immediate action']
+};
+
+/* ---------- state ---------- */
+let rows = [];            // every row of the Priority Meeting sheet (normalised)
+let me = '';              // selected RM (Employee Name as in the sheet)
+let quarter = '';
+let live = false;         // true when Apps Script is configured and answered
+let busy = false;
+
+/* ---------- helpers ---------- */
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const today = () => iso(new Date());
+const norm = s => String(s || '').replace(/\s+/g, ' ').trim().toLowerCase();
+const fmt = s => s ? new Date(s + 'T12:00:00').toLocaleDateString('en-IN', {day:'2-digit', month:'short', year:'numeric'}) : '—';
+const money = n => '₹' + Number(n || 0).toLocaleString('en-IN');
+const MON = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+function toISO(v){
+  v = String(v == null ? '' : v).trim(); if (!v) return '';
+  let m;
+  if ((m = v.match(/^(\d{4})-(\d{2})-(\d{2})/))) return m[1] + '-' + m[2] + '-' + m[3];
+  if ((m = v.match(/^(\d{1,2})[-\/ ]([A-Za-z]{3})[a-z]*[-\/ ,]+(\d{2,4})/))) { const y = m[3].length === 2 ? '20' + m[3] : m[3]; return y + '-' + pad(MON[m[2].toLowerCase()] || 1) + '-' + pad(+m[1]); }
+  if ((m = v.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})/))) { const y = m[3].length === 2 ? '20' + m[3] : m[3]; return y + '-' + pad(+m[2]) + '-' + pad(+m[1]); }
+  const d = new Date(v); return isNaN(d) ? '' : iso(d);
+}
+function weekStart(d){ const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return iso(x); }
+const sameWeek = (a, b) => weekStart(a) === weekStart(b);
+function daysSince(d){ return d ? Math.floor((new Date(today() + 'T12:00:00') - new Date(d + 'T12:00:00')) / 86400000) : 999; }
+function currentQuarterLabel(){ const d = new Date(), q = ['JFM','AMJ','JAS','OND'][Math.floor(d.getMonth() / 3)]; return q + ' ' + String(d.getFullYear()).slice(2); }
+function quarterKey(l){ const m = String(l).match(/([A-Za-z]{3})\s*(\d{2})/); if (!m) return 0; return (+m[2]) * 10 + ({JFM:1,AMJ:2,JAS:3,OND:4}[m[1].toUpperCase()] || 0); }
+const priClass = p => p === 'High Priority' ? 'high' : p === 'Mid Priority' ? 'mid' : 'low';
+const statClass = s => s === 'Completed' || s === 'Approved' ? 'done' : s === 'Missed' || s === 'Rejected' ? 'missed' : s === 'Planned' || s === 'Submitted' ? 'planned' : 'low';
+const rank = p => p === 'High Priority' ? 1 : p === 'Mid Priority' ? 2 : 3;
+const shortPri = p => String(p || '').replace(' Priority', '') || '—';
+
+function toast(t, bad){ const el = $('toast'); el.textContent = t; el.className = 'toast show' + (bad ? ' bad' : ''); clearTimeout(toast._t); toast._t = setTimeout(() => el.className = 'toast', bad ? 5000 : 2600); }
+function setBusy(b){ busy = b; $('busy').classList.toggle('on', b); document.querySelectorAll('.modalfoot .btn.primary').forEach(x => x.disabled = b); }
+function showBanner(msg, kind){ const b = $('banner'); if (!msg) { b.className = 'banner'; return; } b.className = 'banner show ' + (kind || 'warn'); b.innerHTML = msg; }
+function setSync(state, text){ $('syncDot').className = 'dot ' + state; $('syncText').textContent = text; }
+
+/* ---------- data layer ---------- */
+const FIELD_MAP = {
+  'quarter':'quarter','sfc code':'code','partner name':'partner','employee name':'employee','reportee email':'email','priority':'priority',
+  'partner location':'location','meeting date':'meetingDate','meeting for':'meetingFor','outcome':'outcome','follow-up':'followUp','follow up':'followUp',
+  'follow-up date':'followUpDate','follow up date':'followUpDate','reimbursement':'reimbursement','submitted by':'submittedBy','submitted at':'submittedAt',
+  'meeting type':'meetingType','status':'status','notes':'notes','expense type':'expenseType','receipt ref':'receiptRef','expense status':'expenseStatus','record id':'recordId'
+};
+function parseCsv(text){
+  text = String(text || '').replace(/^\uFEFF/, '');
+  const out = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(cur); cur = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cur); out.push(row); row = []; cur = ''; }
+    else cur += c;
+  }
+  if (cur !== '' || row.length) { row.push(cur); out.push(row); }
+  return out;
+}
+function normRow(r){
+  const o = {};
+  Object.keys(r).forEach(k => o[k] = r[k] == null ? '' : r[k]);
+  ['quarter','code','partner','employee','email','priority','location','meetingType','meetingFor','outcome','followUp','submittedBy','status','notes','expenseType','receiptRef','expenseStatus','recordId'].forEach(k => o[k] = String(o[k] || '').trim());
+  o.meetingDate = toISO(o.meetingDate); o.followUpDate = toISO(o.followUpDate);
+  o.reimbursement = Number(String(o.reimbursement || '').replace(/[^0-9.\-]/g, '')) || 0;
+  o.row = Number(o.row) || 0;
+  let st = o.status;
+  if (!st && o.meetingDate) st = o.meetingDate <= today() ? 'Completed' : 'Planned';
+  o.rawStatus = st;
+  o.st = (st === 'Planned' && o.meetingDate && o.meetingDate < today()) ? 'Missed' : st;
+  return o;
+}
+async function fetchRows(){
+  if (C.API_URL) {
+    const u = C.API_URL + (C.API_URL.indexOf('?') > -1 ? '&' : '?') + 'action=list&key=' + encodeURIComponent(C.API_KEY || '') + '&t=' + Date.now();
+    const r = await fetch(u); if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json(); if (!j.ok) throw new Error(j.error || 'API error');
+    live = true; return j.rows;
+  }
+  live = false;
+  const r = await fetch('https://docs.google.com/spreadsheets/d/' + C.SHEET_ID + '/export?format=csv&gid=' + C.GID + '&t=' + Date.now());
+  if (!r.ok) throw new Error('HTTP ' + r.status + ' — is the sheet viewable by link?');
+  const t = parseCsv(await r.text()); const hdr = t[0].map(h => FIELD_MAP[norm(h)] || '');
+  return t.slice(1).map((cells, i) => { const o = {row: i + 2}; hdr.forEach((k, ci) => { if (k) o[k] = cells[ci]; }); return o; }).filter(o => o.quarter || o.code);
+}
+async function load(silent){
+  if (!silent) setSync('', 'Loading…');
+  try {
+    const list = await fetchRows();
+    rows = list.map(normRow).filter(r => r.code);
+    if (live) { setSync('live', 'Live · synced ' + new Date().toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'})); showBanner(''); }
+    else { setSync('ro', 'Read-only'); showBanner('<b>Read-only mode.</b> The Apps Script URL is not set in <code>meetings-config.js</code>, so meetings can be viewed but not saved to the sheet.', 'warn'); }
+  } catch (e) {
+    setSync('err', 'Load failed'); showBanner('<b>Could not load the Priority Meeting sheet.</b> ' + esc(e.message), 'bad');
+  }
+  initRM(); renderAll();
+  $('loading').style.display = 'none';
+}
+async function api(action, payload){
+  if (!live) throw new Error('Apps Script URL not configured — cannot save to the sheet.');
+  const r = await fetch(C.API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(Object.assign({action, key: C.API_KEY || ''}, payload))});
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const j = await r.json(); if (!j.ok) throw new Error(j.error || 'Save failed'); return j;
+}
+async function saveRecord(target, data){
+  setBusy(true);
+  try {
+    await api('save', {quarter: target.quarter || quarter, code: target.code, row: target.row || 0, recordId: target.recordId || '', employee: me, submittedBy: IS_ADMIN ? 'Admin (for ' + me + ')' : me, data});
+    await load(true); toast('Saved to Google Sheet'); return true;
+  } catch (e) { toast(e.message, true); return false; }
+  finally { setBusy(false); }
+}
+
+/* ---------- RM / quarter scoping ---------- */
+function matchesRM(emp, name, key){ const e = norm(emp), n = norm(name); return !!e && (e === n || (!!key && e.indexOf(key) > -1)); }
+const findRM = names => names.find(n => norm(n) === norm(RM_PARAM)) || names.find(n => matchesRM(n, RM_PARAM, RM_KEY));
+const rmNames = () => [...new Set(rows.map(r => r.employee).filter(Boolean))].sort();
+function initRM(){
+  const names = rmNames(), sel = $('rmSelect');
+  if (PICKER) {
+    sel.style.display = ''; $('rmChip').style.display = 'none';
+    sel.innerHTML = names.map(n => `<option>${esc(n)}</option>`).join('');
+    if (!me || names.indexOf(me) < 0) me = (RM_PARAM && findRM(names)) || names[0] || '';
+    sel.value = me;
+  } else {
+    me = findRM(names) || '';
+  }
+  $('rmName').textContent = me || RM_PARAM || '—';
+  $('rmAvatar').textContent = ((me || RM_PARAM || 'RM').split(/\s+/).map(w => w[0]).join('').slice(0, 2) || 'RM').toUpperCase();
+  const qs_ = [...new Set(myRows().map(r => r.quarter).filter(Boolean))].sort((a, b) => quarterKey(a) - quarterKey(b));
+  const qSel = $('quarterSelect');
+  qSel.innerHTML = qs_.map(q => `<option>${esc(q)}</option>`).join('') || '<option value="">—</option>';
+  if (qs_.indexOf(quarter) < 0) quarter = qs_.indexOf(currentQuarterLabel()) > -1 ? currentQuarterLabel() : (qs_[qs_.length - 1] || '');
+  qSel.value = quarter;
+}
+const myRows = () => rows.filter(r => me && norm(r.employee) === norm(me));
+const myMeetings = () => myRows().filter(r => r.meetingDate && r.st !== '');
+function partners(){
+  const map = {};
+  myRows().filter(r => r.quarter === quarter).forEach(r => {
+    const p = map[r.code] || (map[r.code] = {code: r.code, name: r.partner, priority: r.priority || 'Low Priority', location: '', quarter: r.quarter});
+    if (!p.location && r.location) p.location = r.location;
+    if (!p.name && r.partner) p.name = r.partner;
+  });
+  return Object.values(map);
+}
+const pby = code => partners().find(p => p.code === code) || (rows.find(r => r.code === code) ? {code, name: rows.find(r => r.code === code).partner, priority: rows.find(r => r.code === code).priority, location: rows.find(r => r.code === code).location} : {code, name: 'Unknown partner', priority: 'Low Priority', location: ''});
+
+/* ---------- suggestion logic ---------- */
+function score(p){
+  const t = today(), ms = myMeetings().filter(m => m.code === p.code);
+  const doneQ = ms.filter(m => m.quarter === quarter && m.st === 'Completed').sort((a, b) => b.meetingDate.localeCompare(a.meetingDate));
+  const last = doneQ[0];
+  const miss = ms.some(m => m.st === 'Missed' && !ms.some(x => x !== m && (x.st === 'Completed' || x.st === 'Planned') && x.meetingDate >= m.meetingDate));
+  const follow = ms.some(m => m.st === 'Completed' && m.followUp && m.followUpDate && m.followUpDate <= t && !ms.some(x => x.st === 'Completed' && x.meetingDate > m.meetingDate));
+  const plannedWeek = ms.some(m => m.st === 'Planned' && sameWeek(m.meetingDate, t));
+  let s = 0; const why = [];
+  if (miss) { s += 100; why.push('Missed planned meeting'); }
+  if (follow) { s += 75; why.push('Follow-up due'); }
+  if (p.priority === 'High Priority' && !last) { s += 60; why.push('High priority — not covered this quarter'); }
+  else if (p.priority === 'Mid Priority' && !last) { s += 40; why.push('Mid priority — not covered this quarter'); }
+  else if (p.priority === 'High Priority' && last && daysSince(last.meetingDate) > 30) { s += 25; why.push('High priority — last meeting over 30 days ago'); }
+  else if (p.priority === 'Mid Priority' && last && daysSince(last.meetingDate) > 45) { s += 15; why.push('Mid priority — last meeting over 45 days ago'); }
+  if (!plannedWeek && p.priority !== 'Low Priority') s += 10;
+  return {score: s, why, last, miss, follow, plannedWeek};
+}
+
+/* ---------- renderers ---------- */
+function populateSelects(){
+  const ps = partners().sort((a, b) => rank(a.priority) - rank(b.priority) || a.name.localeCompare(b.name));
+  const opts = ps.map(p => `<option value="${esc(p.code)}">${esc(p.name)} · ${esc(p.code)}${p.location ? ' · ' + esc(p.location) : ''} · ${esc(shortPri(p.priority))}</option>`).join('');
+  $('pPartner').innerHTML = opts; $('cPartner').innerHTML = opts;
+  const locs = [...new Set(ps.map(p => p.location).filter(Boolean))].sort();
+  ['suggestLocation'].forEach(id => { const el = $(id), old = el.value; el.innerHTML = '<option value="All">All locations</option>' + locs.map(l => `<option>${esc(l)}</option>`).join(''); if ([...el.options].some(o => o.value === old)) el.value = old; });
+}
+function renderSuggestions(){
+  const ps = partners(), f = $('suggestPriority').value, loc = $('suggestLocation').value, q = $('suggestSearch').value.toLowerCase();
+  const all = ps.map(p => Object.assign({p}, score(p)));
+  $('sHigh').textContent = all.filter(x => x.p.priority === 'High Priority' && !x.last).length;
+  $('sMid').textContent = all.filter(x => x.p.priority === 'Mid Priority' && !x.last).length;
+  $('sMissed').textContent = all.filter(x => x.miss).length;
+  $('sFollow').textContent = all.filter(x => x.follow).length;
+  $('coverHint').textContent = ps.length ? `${ps.length} partners assigned for ${quarter} · ${all.filter(x => x.last).length} covered` : 'Suggested by priority and coverage';
+  const items = all.filter(x => (f === 'All' || x.p.priority === f) && (loc === 'All' || x.p.location === loc) && (!q || (x.p.name + ' ' + x.p.code).toLowerCase().indexOf(q) > -1))
+    .sort((a, b) => b.score - a.score || rank(a.p.priority) - rank(b.p.priority) || a.p.name.localeCompare(b.p.name));
+  $('suggestedList').innerHTML = items.length ? items.map(x => `<div class="row"><div class="grow"><strong>${esc(x.p.name)} <span class="pill ${priClass(x.p.priority)}">${esc(shortPri(x.p.priority))}</span>${x.last ? ' <span class="pill done">Covered</span>' : ''}</strong><small>${esc(x.p.code)}${x.p.location ? ' · ' + esc(x.p.location) : ''}</small><small>${esc(x.why[0] || (x.last ? 'Last met ' + fmt(x.last.meetingDate) : 'Coverage check'))}</small></div><button class="btn small soft" data-act="plan" data-code="${esc(x.p.code)}">Plan</button></div>`).join('')
+    : `<div class="empty"><strong>${ps.length ? 'No partners match' : 'No partners assigned'}</strong>${ps.length ? 'Try changing filters.' : 'No rows for ' + esc(me || 'this RM') + ' in the Priority Meeting sheet for ' + esc(quarter || 'this quarter') + '.'}</div>`;
+  const groups = {};
+  items.filter(x => x.p.priority !== 'Low Priority' || x.miss || x.follow).forEach(x => (groups[x.p.location || 'Location not set'] = groups[x.p.location || 'Location not set'] || []).push(x));
+  $('clusters').innerHTML = Object.keys(groups).length ? Object.entries(groups).sort((a, b) => b[1].length - a[1].length).map(([l, arr]) => `<div class="locationgroup"><h4>⌖ ${esc(l)} <span class="pill planned">${arr.length} partner${arr.length === 1 ? '' : 's'}</span></h4><p>${arr.map(x => esc(x.p.name)).join(' · ')}</p><button class="btn small" data-act="locplan" data-loc="${esc(l)}">Plan this location</button></div>`).join('') : '<div class="empty">No location groups yet.</div>';
+}
+let planMode = 'week', planOffset = 0;
+const fmtShort = s => new Date(s + 'T12:00:00').toLocaleDateString('en-IN', {day:'2-digit', month:'short'});
+const addDays = (s, n) => { const d = new Date(s + 'T12:00:00'); d.setDate(d.getDate() + n); return iso(d); };
+function planRange(){
+  if (planMode === 'week') { const start = addDays(weekStart(today()), 7 * planOffset); return {start, end: addDays(start, 7)}; }
+  const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(1); d.setMonth(d.getMonth() + planOffset); const start = iso(d); d.setMonth(d.getMonth() + 1); return {start, end: iso(d)};
+}
+function mCard(m){
+  const p = pby(m.code), open = m.rawStatus === 'Planned' && m.st !== 'Cancelled';
+  return `<div class="mcard"><span class="pill ${statClass(m.st)}">${esc(m.st)}</span><strong>${esc(m.partner || p.name)}</strong><small>${esc(m.meetingType || 'Type not set')} · ${esc(m.location || p.location || 'Location not set')}</small><small>${esc(m.meetingFor || '')}</small>${open ? `<div class="mact"><button class="link" data-act="capture" data-row="${m.row}">Mark outcome</button><button class="link" data-act="move" data-row="${m.row}">Reschedule</button></div>` : ''}</div>`;
+}
+function renderPlanning(){
+  document.querySelectorAll('[data-plan-mode]').forEach(b => b.classList.toggle('active', b.dataset.planMode === planMode));
+  const {start, end} = planRange(), ms = myMeetings().filter(m => m.meetingDate >= start && m.meetingDate < end).sort((a, b) => a.meetingDate.localeCompare(b.meetingDate) || a.partner.localeCompare(b.partner));
+  const t = today();
+  if (planMode === 'week') {
+    $('planHeading').textContent = 'Your weekly plan';
+    $('planSub').textContent = planOffset === 0 ? 'Current work week' : 'Work week of ' + fmtShort(start);
+    $('planNavLabel').textContent = planOffset === 0 ? 'This week' : fmtShort(start) + ' – ' + fmtShort(addDays(start, 4));
+    const days = [0,1,2,3,4].map(i => addDays(start, i));
+    [5, 6].forEach(i => { const d = addDays(start, i); if (ms.some(m => m.meetingDate === d)) days.push(d); });   // weekend only if a meeting exists
+    $('planBody').innerHTML = `<div class="weekgrid" style="--cols:${days.length}">` + days.map(d => {
+      const dm = ms.filter(m => m.meetingDate === d), dt = new Date(d + 'T12:00:00');
+      return `<div class="daycol${d === t ? ' today' : ''}"><div class="dayhead"><b>${dt.toLocaleDateString('en-US', {weekday:'short'})}</b><small>${dt.getDate()} ${dt.toLocaleDateString('en-US', {month:'short'})}</small></div><div class="daybody">${dm.length ? dm.map(mCard).join('') : (d < t ? '<div class="nomeet">No meetings</div>' : '<div class="nomeet">No meetings</div>')}${d >= t ? `<button class="addbtn" data-act="addday" data-date="${d}">+ Add</button>` : ''}</div></div>`;
+    }).join('') + '</div>';
+  } else {
+    const ref = new Date(start + 'T12:00:00');
+    $('planHeading').textContent = 'Monthly plan';
+    $('planSub').textContent = ref.toLocaleDateString('en-IN', {month:'long', year:'numeric'}) + ' · all meeting statuses';
+    $('planNavLabel').textContent = ref.toLocaleDateString('en-IN', {month:'short', year:'2-digit'});
+    $('planBody').innerHTML = '<div class="mtop"><button class="btn primary" data-act="addmonth">＋ Add meeting to this month</button></div>' + (ms.length ? ms.map(m => {
+      const p = pby(m.code), dt = new Date(m.meetingDate + 'T12:00:00'), open = m.rawStatus === 'Planned' && m.st !== 'Cancelled';
+      return `<div class="mrow"><div class="datetile"><b>${dt.getDate()}</b><small>${dt.toLocaleDateString('en-US', {weekday:'short'}).toUpperCase()}</small></div><div class="grow"><strong>${esc(m.partner || p.name)}</strong><small>${esc(m.location || p.location || 'Location not set')} · ${esc(m.meetingFor || 'Meeting')}</small><small>${esc(m.meetingType || '')}${m.meetingType && m.notes ? ' · ' : ''}${esc(m.notes || (m.meetingType ? '' : 'Meeting plan'))}</small></div><span class="pill ${statClass(m.st)}">${esc(m.st)}</span>${open ? `<button class="btn small soft" data-act="capture" data-row="${m.row}">Mark outcome</button>` : ''}${m.st !== 'Cancelled' ? `<button class="btn small" data-act="move" data-row="${m.row}">Edit date</button>` : ''}</div>`;
+    }).join('') : '<div class="empty"><strong>No meetings this month</strong>Use “Add meeting to this month” to plan one.</div>');
+  }
+}
+function renderMeetings(){
+  const q = $('meetingSearch').value.toLowerCase(), f = $('meetingFilter').value;
+  const ms = myMeetings().filter(m => (!q || (m.partner + ' ' + m.meetingFor + ' ' + m.outcome).toLowerCase().indexOf(q) > -1) && (f === 'All' || m.st === f)).sort((a, b) => b.meetingDate.localeCompare(a.meetingDate));
+  $('meetingTable').innerHTML = ms.map(m => `<tr><td>${fmt(m.meetingDate)}<span class="sub">${esc(m.quarter)}</span></td><td><strong>${esc(m.partner)}</strong><span class="sub">${esc(m.code)}</span></td><td>${esc(m.meetingFor || '—')}<span class="sub">${esc(m.meetingType || '')}</span></td><td>${esc(m.outcome || '—')}<span class="sub">${esc(m.notes || '')}</span></td><td>${esc(m.followUp || '—')}${m.followUpDate ? '<span class="sub">' + fmt(m.followUpDate) + '</span>' : ''}</td><td><span class="pill ${statClass(m.st)}">${esc(m.st)}</span></td><td>${m.rawStatus === 'Planned' ? `<button class="btn small soft" data-act="capture" data-row="${m.row}">Capture</button>` : '—'}</td></tr>`).join('') || '<tr><td colspan="7"><div class="empty">No meeting records yet.</div></td></tr>';
+}
+function expRows(){ const month = $('expenseMonth').value || today().slice(0, 7), f = $('expenseFilter').value;
+  return myMeetings().filter(m => m.reimbursement > 0 && m.meetingDate.indexOf(month) === 0 && (f === 'All' || (m.expenseStatus || 'Submitted') === f)).sort((a, b) => b.meetingDate.localeCompare(a.meetingDate)); }
+function renderExpenses(){
+  const es = expRows(), sum = a => a.reduce((n, e) => n + e.reimbursement, 0), st = e => e.expenseStatus || 'Submitted';
+  $('expenseTotal').textContent = money(sum(es));
+  $('expensePending').textContent = money(sum(es.filter(e => st(e) === 'Submitted')));
+  $('expenseApproved').textContent = money(sum(es.filter(e => st(e) === 'Approved')));
+  $('expenseTable').innerHTML = es.map(e => `<tr><td>${fmt(e.meetingDate)}</td><td><strong>${esc(e.partner)}</strong><span class="sub">${esc(e.code)}</span></td><td>${esc(e.expenseType || '—')}</td><td>${money(e.reimbursement)}</td><td>${esc(e.receiptRef || '—')}</td><td><span class="pill ${statClass(st(e))}">${esc(st(e))}</span></td><td>${st(e) === 'Approved' ? '—' : `<button class="btn small" data-act="expedit" data-row="${e.row}">Edit</button>`}</td></tr>`).join('') || '<tr><td colspan="7"><div class="empty">No expenses for this month.</div></td></tr>';
+}
+function renderAll(){ populateSelects(); renderSuggestions(); renderPlanning(); renderMeetings(); renderExpenses(); }
+
+/* ---------- navigation ---------- */
+function showPage(page){
+  document.querySelectorAll('.page').forEach(x => x.classList.toggle('active', x.id === 'page-' + page));
+  document.querySelectorAll('[data-page]').forEach(x => x.classList.toggle('active', x.dataset.page === page));
+  ({suggestions: renderSuggestions, planning: renderPlanning, capture: renderMeetings, expenses: renderExpenses})[page]();
+}
+const openModal = id => $(id).classList.add('open');
+const closeModal = id => $(id).classList.remove('open');
+const rowById = n => rows.find(r => r.row === n);
+function needWrite(){ if (!live) { toast('Read-only mode — set the Apps Script URL in meetings-config.js', true); return false; } if (!me) { toast('No RM selected', true); return false; } return true; }
+
+/* ---------- plan ---------- */
+let planTarget = null;
+function openPlan(code, date){
+  if (!partners().length) { toast('No partners assigned for this quarter', true); return; }
+  populateSelects();
+  if (!date) { const st = planRange().start; date = st > today() ? st : today(); }
+  $('pDate').value = date; $('pDate').min = today(); $('pNote').value = '';
+  fillSelect('pPurpose', PURPOSES); fillSelect('pType', MEETING_TYPES, 'Select…'); if (code) $('pPartner').value = code; openModal('planModal');
+}
+$('planForm').addEventListener('submit', async e => {
+  e.preventDefault(); if (!needWrite()) return;
+  const code = $('pPartner').value;
+  const ok = await saveRecord({code, quarter}, {meetingDate: $('pDate').value, meetingFor: $('pPurpose').value, meetingType: $('pType').value, notes: $('pNote').value.trim(), status: 'Planned'});
+  if (ok) { closeModal('planModal'); showPage('planning'); }
+});
+
+/* ---------- capture ---------- */
+let captureTarget = null;
+function fillSelect(id, list, blank){ $(id).innerHTML = (blank ? `<option value="">${blank}</option>` : '') + list.map(o => `<option>${esc(o)}</option>`).join(''); }
+function updateOutcomes(){ const el = $('cOutcome'), old = el.value, opts = OUTCOMES[$('cPurpose').value] || OUTCOMES.Other; fillSelect('cOutcome', opts, 'Select outcome…'); if (opts.indexOf(old) > -1) el.value = old; }
+$('cPurpose').addEventListener('change', updateOutcomes);
+function openCapture(rowNo){
+  if (!partners().length) { toast('No partners assigned for this quarter', true); return; }
+  populateSelects(); captureTarget = null; $('captureForm').reset(); $('minOpts').classList.remove('show');
+  fillSelect('cPurpose', PURPOSES); fillSelect('cType', MEETING_TYPES, 'Select…'); fillSelect('cExpType', EXP_TYPES);
+  $('cDate').value = today(); $('cDate').max = today(); $('cFollowDate').min = today();
+  const m = rowNo ? rowById(rowNo) : null;
+  if (m) { captureTarget = m; $('cPartner').value = m.code; $('cPartner').disabled = true; if (m.meetingDate && m.meetingDate <= today()) $('cDate').value = m.meetingDate; if (m.meetingFor) $('cPurpose').value = m.meetingFor; if (m.meetingType) $('cType').value = m.meetingType; }
+  else $('cPartner').disabled = false;
+  updateOutcomes(); openModal('captureModal');
+}
+$('cSendMin').addEventListener('change', e => $('minOpts').classList.toggle('show', e.target.checked));
+function minutesText(code, d){
+  const p = pby(code), L = [];
+  L.push('*Meeting Minutes*', 'Partner: ' + (p.name || code) + ' (' + code + ')', 'Date: ' + fmt(d.meetingDate), 'Meeting for: ' + d.meetingFor + (d.meetingType ? ' (' + d.meetingType + ')' : ''), 'Outcome: ' + d.outcome);
+  if (d.notes) L.push('Discussion: ' + d.notes);
+  if (d.followUp) L.push('Follow-up: ' + d.followUp + (d.followUpDate ? ' (by ' + fmt(d.followUpDate) + ')' : ''));
+  L.push('', 'Regards,', me);
+  return L.join('\n');
+}
+function sendMinutes(text, win){
+  const url = 'https://wa.me/?text=' + encodeURIComponent(text);
+  if (win && !win.closed) { win.location.href = url; return; }
+  $('waLink').href = url; openModal('waModal');
+}
+$('captureForm').addEventListener('submit', async e => {
+  e.preventDefault(); if (!needWrite()) return;
+  const sendMin = $('cSendMin').checked; let waWin = null;
+  if (sendMin) { try { waWin = window.open('', '_blank'); } catch (_) {} }
+  const code = captureTarget ? captureTarget.code : $('cPartner').value, exp = Number($('cExpense').value || 0);
+  const data = {meetingDate: $('cDate').value, meetingFor: $('cPurpose').value, meetingType: $('cType').value, outcome: $('cOutcome').value, followUp: $('cFollow').value.trim(), followUpDate: $('cFollowDate').value, status: 'Completed'};
+  const notes = $('cNotes').value.trim(); if (notes) data.notes = notes;
+  if (exp > 0) { data.reimbursement = exp; data.expenseType = $('cExpType').value; }
+  const text = sendMin ? minutesText(code, Object.assign({}, data, {notes: notes})) : '';
+  const ok = await saveRecord({code, quarter: captureTarget ? captureTarget.quarter : quarter, row: captureTarget ? captureTarget.row : 0, recordId: captureTarget ? captureTarget.recordId : ''}, data);
+  if (ok) { closeModal('captureModal'); showPage('capture'); if (sendMin) sendMinutes(text, waWin); }
+  else if (waWin) waWin.close();
+});
+
+/* ---------- move / cancel ---------- */
+let moveTarget = null;
+function openMove(rowNo){
+  moveTarget = rowById(rowNo); if (!moveTarget) return;
+  if (moveTarget.rawStatus === 'Planned') { $('mDate').min = today(); $('mDate').removeAttribute('max'); $('mDate').value = moveTarget.meetingDate >= today() ? moveTarget.meetingDate : today(); }
+  else { $('mDate').removeAttribute('min'); $('mDate').max = today(); $('mDate').value = moveTarget.meetingDate; }
+  openModal('moveModal');
+}
+$('moveForm').addEventListener('submit', async e => {
+  e.preventDefault(); if (!needWrite() || !moveTarget) return;
+  const d = {meetingDate: $('mDate').value}; if (moveTarget.rawStatus === 'Planned') d.status = 'Planned';
+  const ok = await saveRecord(moveTarget, d); if (ok) closeModal('moveModal');
+});
+async function cancelMeeting(rowNo){ const m = rowById(rowNo); if (!m || !needWrite()) return; if (!confirm('Cancel the planned meeting with ' + m.partner + '?')) return; await saveRecord(m, {status: 'Cancelled'}); }
+
+/* ---------- expenses ---------- */
+let expTarget = null;
+function openExpense(rowNo){
+  const ms = myMeetings().filter(m => m.st !== 'Cancelled').sort((a, b) => b.meetingDate.localeCompare(a.meetingDate));
+  if (!ms.length) { toast('Plan or capture a meeting first — expenses are attached to a meeting', true); return; }
+  $('expenseForm').reset(); fillSelect('eType', EXP_TYPES);
+  $('eMeeting').innerHTML = ms.map(m => `<option value="${m.row}">${fmt(m.meetingDate)} · ${esc(m.partner)} · ${esc(m.st)}</option>`).join('');
+  expTarget = rowNo ? rowById(rowNo) : null;
+  if (expTarget) { $('eMeeting').value = String(expTarget.row); $('eMeeting').disabled = true; $('eAmount').value = expTarget.reimbursement || ''; $('eType').value = EXP_TYPES.find(t => norm(t) === norm(expTarget.expenseType)) || EXP_TYPES[0]; $('eReceipt').value = expTarget.receiptRef || ''; }
+  else $('eMeeting').disabled = false;
+  openModal('expenseModal');
+}
+$('expenseForm').addEventListener('submit', async e => {
+  e.preventDefault(); if (!needWrite()) return;
+  const m = rowById(Number($('eMeeting').value)); if (!m) return;
+  if ((m.expenseStatus || '') === 'Approved') { toast('This expense is already approved', true); return; }
+  const ok = await saveRecord(m, {reimbursement: Number($('eAmount').value), expenseType: $('eType').value, receiptRef: $('eReceipt').value.trim()});
+  if (ok) { closeModal('expenseModal'); showPage('expenses'); }
+});
+function downloadExpenses(){
+  const month = $('expenseMonth').value || today().slice(0, 7), es = myMeetings().filter(m => m.reimbursement > 0 && m.meetingDate.indexOf(month) === 0);
+  const data = [['Meeting Date','Employee','Quarter','SFC Code','Partner Name','Expense Type','Amount INR','Receipt / Reference','Status'], ...es.map(e => [e.meetingDate, e.employee, e.quarter, e.code, e.partner, e.expenseType, e.reimbursement, e.receiptRef, e.expenseStatus || 'Submitted'])];
+  const csv = data.map(r => r.map(x => '"' + String(x == null ? '' : x).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8;'})); a.download = 'reimbursement_' + (me || 'rm').replace(/\s+/g, '_') + '_' + month + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 500);
+  toast('Monthly statement downloaded');
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const close = e.target.closest('[data-close]'); if (close) { closeModal(close.dataset.close); return; }
+  const pm = e.target.closest('[data-plan-mode]'); if (pm) { planMode = pm.dataset.planMode; planOffset = 0; renderPlanning(); return; }
+  const pn = e.target.closest('[data-plan-nav]'); if (pn) { planOffset += Number(pn.dataset.planNav); renderPlanning(); return; }
+  const go = e.target.closest('[data-page-go]'); if (go) { showPage(go.dataset.pageGo); return; }
+  const tab = e.target.closest('[data-page]'); if (tab) { showPage(tab.dataset.page); return; }
+  if (e.target.classList && e.target.classList.contains('modalbg')) { e.target.classList.remove('open'); return; }
+  const b = e.target.closest('[data-act]'); if (!b) return; const d = b.dataset;
+  ({
+    gotoPlan: () => showPage('planning'),
+    plan: () => { showPage('planning'); openPlan(d.code); },
+    locplan: () => { showPage('planning'); const ps = partners().filter(p => p.location === d.loc && p.priority !== 'Low Priority'); openPlan(ps.length ? ps[0].code : undefined); },
+    addday: () => openPlan(undefined, d.date), addmonth: () => openPlan(),
+    openPlan: () => openPlan(), openCapture: () => openCapture(), openExpense: () => openExpense(),
+    move: () => openMove(+d.row), capture: () => openCapture(+d.row), cancel: () => cancelMeeting(+d.row), expedit: () => openExpense(+d.row),
+    downloadExpenses
+  })[d.act]();
+});
+['suggestPriority','suggestLocation'].forEach(id => $(id).addEventListener('change', renderSuggestions));
+$('suggestSearch').addEventListener('input', renderSuggestions);
+$('meetingSearch').addEventListener('input', renderMeetings); $('meetingFilter').addEventListener('change', renderMeetings);
+$('expenseMonth').addEventListener('change', renderExpenses); $('expenseFilter').addEventListener('change', renderExpenses);
+$('quarterSelect').addEventListener('change', e => { quarter = e.target.value; renderAll(); });
+$('rmSelect').addEventListener('change', e => { me = e.target.value; initRM(); renderAll(); });
+$('refreshBtn').addEventListener('click', () => load());
+$('expenseMonth').value = today().slice(0, 7);
+fillSelect('pPurpose', PURPOSES); fillSelect('pType', MEETING_TYPES, 'Select…'); fillSelect('cPurpose', PURPOSES); fillSelect('cType', MEETING_TYPES, 'Select…'); fillSelect('cExpType', EXP_TYPES); updateOutcomes();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && live && !busy) load(true); });
+load();
+})();
+</script>
+</body>
+</html>
